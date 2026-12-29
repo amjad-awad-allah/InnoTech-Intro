@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de" data-mode="job"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InnoTech Intro in 3D</title>
+<meta name="claude:search" content="Draft website intro for a recruitment agency with two stories. The visitor picks job seeker or company, and the logo, a 3D model, comes apart as they scroll: a city of employers or a crowd of candidates rises from it, is narrowed down to one match, a person takes the place in the middle, signs the contract with a feather pen, and the signature becomes the arrow of the logo as it closes at sunrise. German text, deep indigo ground, coral accent. Also: scroll animation, exploded view, landing page hero.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&family=Source+Code+Pro:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--n:#1b1464;--w:#fff;--c:#ff6b5e;--l:#c9c6f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--n);color:var(--w);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:800 clamp(32px,4.6vw,56px)/1.05 "Red Hat Display",system-ui,sans-serif;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 20px;max-width:46ch}
+a{color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--w)}
+.b.f{background:var(--w);color:var(--n)}
+.r{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<style>
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);background:var(--n)}
+header img{width:44px;height:44px}
+.js header{transition:background .25s}.js.fly header{background:transparent}.js header img{opacity:0}.js header b{transform:translateX(calc(-56px*(1 - var(--dock,0))))}
+.js.docked header img{opacity:1}header b{font:800 18px "Red Hat Display",sans-serif;margin-right:auto;white-space:nowrap}
+header .b{min-height:44px;padding:0 16px;font-size:15px}
+.sw{display:flex;border:2px solid #fff;border-radius:8px;overflow:hidden}
+.sw button{min-height:44px;padding:0 14px;border:0;background:none;color:#fff;font:600 15px "Red Hat Text",sans-serif;cursor:pointer}.sw [aria-pressed=true]{background:#fff;color:var(--n)}
+button.b{font:600 17px "Red Hat Text",sans-serif;background:none;color:#fff;cursor:pointer}button.b.f{background:#fff;color:var(--n)}
+[data-mode=job] .firm,[data-mode=firm] .job{display:none}
+@media(max-width:380px){header b{font-size:15px}header img{width:36px;height:36px}.js header b{transform:translateX(calc(-48px*(1 - var(--dock,0))))}.sw button{padding:0 10px}}
+</style>
+<header><img src="logo.png" alt=""><b>InnoTech Experts</b><div class="sw" role="group" aria-label="Was suchen Sie?"><button data-m="job" aria-pressed="true">Job</button><button data-m="firm" aria-pressed="false">Personal</button></div></header>
+<main>
+<style>
+#intro{height:850vh;height:850svh;position:relative}
+#pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fb{display:none;position:absolute;right:8vw;top:20%;width:min(44vw,460px)}
+.s{position:absolute;left:max(16px,4vw);top:50%;width:min(43vw,560px);transform:translateY(-50%);}.s.on{transition:opacity .35s .05s}
+.s:nth-of-type(5){translate:0 calc(var(--lift,0)*-16svh)}.js .s:not(.on){opacity:0;visibility:hidden}
+nav{position:absolute;left:max(16px,4vw);right:max(16px,4vw);bottom:18px;display:flex;align-items:center;gap:6px 22px}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--l);border-bottom:3px solid transparent}
+nav a.on{color:#fff;border-color:var(--c)}nav .k{margin-left:auto;text-decoration:underline}
+@media(max-width:760px),(max-aspect-ratio:1/1){.s{left:16px;right:16px;width:auto;top:auto;bottom:80px;transform:none}#fb{top:90px;right:50%;transform:translateX(50%);width:60vw}
+.s p{margin-bottom:16px}.s .r{gap:8px}.s .b,.s button.b{flex:1 1 150px;padding:0 8px;font-size:15px;white-space:nowrap}nav{gap:4px 16px;font-size:15px}}
+</style>
+<section id="intro"><div id="pin">
+<canvas id="cv" role="img" aria-label="Das InnoTech-Logo als 3D-Modell. Beim Scrollen zerlegt es sich, eine Person tritt hervor und nimmt ihren Platz in der Mitte ein."></canvas><img id="fb" src="logo.png" alt="InnoTech Logo">
+<div class="s on"><h1>Der richtige Mensch am richtigen Platz</h1><p>Wir vermitteln Fach- und Führungskräfte in Technik, Vertrieb und IT. Was suchen Sie?</p><div class="r"><button class="b f" data-m="job" data-go>Ich suche einen Job</button><button class="b" data-m="firm" data-go>Ich suche Personal</button></div></div>
+<div class="s"><div class="job"><h2>Über 1.000 Arbeitgeber</h2><p>So groß ist unser Netzwerk, mit Schwerpunkt im Maschinen- und Anlagenbau. Dort suchen wir nach einer Stelle für Sie.</p></div><div class="firm"><h2>Über 400 Profile pro Stelle</h2><p>So viele mögliche Kandidaten analysieren wir, um eine einzige Position bei Ihnen zu besetzen.</p></div></div>
+<div class="s"><div class="job"><h2>Einer davon passt zu Ihnen</h2><p>Wir hören zu, klären Ihre Ziele und planen Ihre Bewerbung mit Ihnen. Alles bleibt vertraulich.</p></div><div class="firm"><h2>Eine Person, die passt</h2><p>Wir sprechen Kandidaten direkt an, führen Interviews und stellen Ihnen die Vorauswahl vor.</p></div></div>
+<div class="s"><div class="job"><h2>Ihr Platz im Team</h2><p>Wir begleiten Sie persönlich, vom ersten Kontakt bis zum unterschriebenen Vertrag.</p></div><div class="firm"><h2>Ihr Team ist komplett</h2><p>Wir begleiten Sie bis zum Vertrag und bleiben auch danach Ihr Ansprechpartner.</p></div></div>
+<div class="s"><div class="job"><h2>Finden Sie Ihre Stelle</h2><p>Nichts Passendes dabei? Dann bewerben Sie sich initiativ.</p><div class="r"><a class="b f" href="https://innotech-experts.de/stellenangebote/">Offene Stellen</a><a class="b" href="https://jobs.innotech-experts.de/public/bewerbung/?form=3">Initiativ bewerben</a></div></div><div class="firm"><h2>Wen braucht Ihr Team?</h2><p>Die Analyse Ihrer Vakanz ist kostenlos und unverbindlich.</p><div class="r"><a class="b f" href="https://innotech-experts.de/kontakt/">Vakanzanalyse anfragen</a><a class="b" href="tel:+4920360015760">+49 203 600 157 60</a></div></div></div>
+<nav aria-label="Ablauf"><a href="#" data-p=".34">Suche</a><a href="#" data-p=".55"><span class="job">Bewerbung</span><span class="firm">Auswahl</span></a><a href="#" data-p=".76">Vertrag</a><a class="k" href="#kontakt">Überspringen</a></nav>
+</div></section>
+<style>
+#kontakt{background:#fff;color:var(--n);padding:clamp(56px,8vw,110px) max(16px,4vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px clamp(32px,6vw,96px);scroll-margin-top:60px}
+#kontakt .b{border-color:var(--n)}#kontakt .f{background:var(--n);color:#fff}
+#kontakt h2{font-size:clamp(28px,3.4vw,42px)}
+footer{padding:28px max(16px,4vw);display:flex;flex-wrap:wrap;gap:8px 32px;font-size:15px}
+</style>
+<section id="kontakt"><div><h2>Sie suchen einen Job</h2><p>Sehen Sie sich die offenen Stellen an oder schicken Sie uns direkt Ihre Bewerbung.</p><div class="r"><a class="b f" href="https://jobs.innotech-experts.de/public/bewerbung/?form=3">Jetzt bewerben</a><a class="b" href="https://innotech-experts.de/stellenangebote/">Offene Stellen</a></div></div>
+<div><h2>Sie suchen Personal</h2><p>Erzählen Sie uns, wen Ihr Team braucht. Die Analyse Ihrer Vakanz ist kostenlos und unverbindlich.</p><div class="r"><a class="b f" href="https://innotech-experts.de/kontakt/">Vakanzanalyse anfragen</a><a class="b" href="tel:+4920360015760">+49 203 600 157 60</a></div></div></section>
+</main><footer><span>InnoTech Experts, Universitätsstraße 30, 47051 Duisburg</span><span>Entwurf, noch nicht veröffentlicht</span></footer>
+<script src="three.min.js"></script>
+<script>
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),T=self.THREE,intro=$('#intro'),pin=$('#pin'),cv=$('#cv');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S=[...document.querySelectorAll('.s')],N=[...document.querySelectorAll('nav [data-p]')];
+const cl=x=>Math.min(1,Math.max(0,x)),st=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*t*(t*(6*t-15)+10)},mix=(a,b,t)=>a+(b-a)*t;
+const span=()=>intro.offsetHeight-innerHeight,prog=()=>cl((scrollY-intro.offsetTop)/span()),END=.9,story=x=>cl(x/END),dockAt=x=>st(x,.905,.99);
+const root=document.documentElement,bar=x=>{const d=dockAt(x);root.style.setProperty('--dock',cl(d*2-1).toFixed(3));root.classList.toggle('fly',d>0&&d<1);root.classList.toggle('docked',d>=1)};
+let shown=-1;
+function text(p){const i=p<.13?0:p<.43?1:p<.63?2:p<.85?3:4;if(i===shown)return;shown=i;S.forEach((e,k)=>e.classList.toggle('on',k===i));N.forEach((e,k)=>e.classList.toggle('on',k===i-1))}
+N.forEach(a=>a.onclick=e=>{e.preventDefault();scrollTo({top:intro.offsetTop+span()*a.dataset.p*END})});
+
+let draw=()=>{},firm=0,poke=()=>{};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;document.documentElement.dataset.mode=m;firm=+(m==='firm');document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));poke();if('go'in b.dataset)scrollTo({top:intro.offsetTop+span()*.34*END})});
+try{
+const R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:true});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,80);
+
+// studio reflections
+{const e=new T.Scene();e.background=new T.Color(0x141a4a);
+ const box=(x,y,z,w,h,c,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+ box(-5,6,6,6,4,0xffffff,7);box(7,1,3,1.6,9,0xe4ecff,5);box(-7,-2,1,1.6,7,0x7fa4ff,3.5);box(0,-7,2,9,3,0x2f55ff,1.4);
+ const g=new T.PMREMGenerator(R);sc.environment=g.fromScene(e,.03).texture}
+const key=new T.DirectionalLight(0xffffff,1.3);key.position.set(-4,6,7);sc.add(key);
+
+const logo=new T.Group();sc.add(logo);
+const std=(color,metalness,roughness,x)=>new T.MeshPhysicalMaterial({color,metalness,roughness,...x});
+const add=(g,m,p=logo)=>{const o=new T.Mesh(g,m);p.add(o);return o};
+
+// silver rim
+const pr=[[2.17,-.22],[2.3,-.22],[2.37,-.12],[2.37,.12],[2.3,.24],[2.2,.24],[2.17,.18],[2.17,-.22]].map(a=>new T.Vector2(...a));
+const rimG=new T.LatheGeometry(pr,120);rimG.rotateX(Math.PI/2);
+const rim=add(rimG,std(0xc4cdf0,1,.2,{side:2}));
+const back=add(new T.CylinderGeometry(2.16,2.16,.1,96).rotateX(Math.PI/2),std(0x0a0638,.2,.45,{envMapIntensity:.6}));
+
+// ring lettering
+const tc=document.createElement('canvas');tc.width=tc.height=2048;const tx=new T.CanvasTexture(tc);
+tx.encoding=T.sRGBEncoding;tx.anisotropy=8;tx.repeat.set(1/4.4,1/4.4);tx.offset.set(.5,.5);
+function letter(){const c=tc.getContext('2d'),k=2048/4.4;c.fillStyle='#fff';c.fillRect(0,0,2048,2048);c.fillStyle='#0d0838';c.font=`700 ${.35*k}px "Source Code Pro",monospace`;c.textAlign='center';c.textBaseline='alphabetic';
+ [['Innovation',128,1],['Technology',38,1],['Engineering',-52,0],['Solutions',-142,0]].forEach(([w,d,up])=>{const step=.114;[...w].forEach((ch,i)=>{const o=(i-(w.length-1)/2)*step,a=d*Math.PI/180+(up?-o:o),r=up?1.77:1.99;c.save();c.translate(1024+Math.cos(a)*r*k,1024-Math.sin(a)*r*k);c.rotate(up?Math.PI/2-a:-Math.PI/2-a);c.fillText(ch,0,0);c.restore()})});tx.needsUpdate=true}
+letter();document.fonts?.load('700 40px "Source Code Pro"').then(()=>{letter();dirty=1}).catch(()=>{});
+const D=.15,ro=2.14,ri=1.63,rm=(ro+ri)/2;
+const segs=[180,90,0,-90].map(deg=>{const g=.008,a0=deg*Math.PI/180-g,a1=a0-Math.PI/2+2*g,s=new T.Shape();
+ s.absarc(0,0,ro,a0,a1,true);s.lineTo(Math.cos(a1-D)*rm,Math.sin(a1-D)*rm);s.absarc(0,0,ri,a1,a0,false);s.lineTo(Math.cos(a0-D)*rm,Math.sin(a0-D)*rm);
+ const m=add(new T.ExtrudeGeometry(s,{depth:.16,bevelEnabled:true,bevelSize:.015,bevelThickness:.02,bevelSegments:3,curveSegments:40}),[std(0xffffff,0,.4,{map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.35}),std(0xd9d8f6,.2,.35)]);m.dir=(a0+a1)/2;return m});
+
+// sphere, two shells
+const shell=std(0x0e0848,.35,.14,{envMapIntensity:.9,clearcoat:1,clearcoatRoughness:.08,side:2});
+const seam=std(0xd6d5ff,1,.2,{emissive:0xffa088,emissiveIntensity:0});
+const top=new T.Group(),bot=new T.Group();logo.add(top,bot);
+add(new T.SphereGeometry(1.6,72,36,0,Math.PI*2,0,Math.PI/2),shell,top);
+add(new T.SphereGeometry(1.6,72,36,0,Math.PI*2,Math.PI/2,Math.PI/2),shell,bot);
+[top,bot].forEach(g=>{const l=add(new T.TorusGeometry(1.585,.03,12,96).rotateX(Math.PI/2),seam,g);g.scale.z=.55;l.position.y=0});
+
+// arrow
+const as=new T.Shape([[125,293],[190,228],[237,273],[293,210],[272,189],[352,169],[340,250],[320,232],[240,328],[188,283],[152,319]].map(([x,y])=>new T.Vector2((x-250)/100,(252-y)/100)));
+const arrow=add(new T.ExtrudeGeometry(as,{depth:.16,bevelEnabled:true,bevelSize:.02,bevelThickness:.03,bevelSegments:4}),std(0xffffff,.05,.25,{clearcoat:1,emissive:0xffffff,emissiveIntensity:.3}));
+
+// the network: a city of employers, or a crowd of candidates, standing on one tilted disc
+const field=new T.Group();sc.add(field);
+const prof=new T.SplineCurve([[.001,.3],[.07,.29],[.13,.19],[.09,.07],[.06,.03],[.15,-.03],[.2,-.14],[.2,-.42],[.17,-.47],[.001,-.47]].map(a=>new T.Vector2(...a))).getPoints(40);
+const manG=new T.LatheGeometry(prof,14);manG.translate(0,.47,0);
+const wc=document.createElement('canvas');wc.width=64;wc.height=128;{const c=wc.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,64,128);c.fillStyle='#2a1fa0';for(let y=0;y<6;y++)for(let x=0;x<3;x++)c.fillRect(8+x*18,10+y*19,11,11)}
+const wt=new T.CanvasTexture(wc);wt.encoding=T.sRGBEncoding;
+const ec=document.createElement('canvas');ec.width=64;ec.height=128;{const c=ec.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,64,128);for(let y=0;y<6;y++)for(let x=0;x<3;x++){c.fillStyle=(x*5+y*3)%7<5?'#fff':'#333';c.fillRect(8+x*18,10+y*19,11,11)}}
+const et=new T.CanvasTexture(ec);et.encoding=T.sRGBEncoding;
+const boxG=new T.BoxGeometry(1,1,1);boxG.translate(0,.5,0);
+const face=c=>std(c,.05,.45,{map:wt,emissiveMap:et,emissive:0xffb468,emissiveIntensity:0,envMapIntensity:.4}),roof=c=>std(c,.05,.45,{envMapIntensity:.5});
+const tone=[0x5a50e8,0xa9a6ff,0x3d34c0,0xffffff].map(c=>new T.Color(c));
+const rnd=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};
+const make=(n,geo,mat,rad)=>{const m=new T.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.it=[];for(let i=0;i<n;i++){const a=i*2.39996,q=Math.sqrt((i+.5)/n)*rad;m.it.push({x:Math.cos(a)*q,z:Math.sin(a)*q,q:q/rad,k:i?rnd(i):-1,u:rnd(i+.5),h:rnd(i+9)});m.setColorAt(i,tone[Math.floor(rnd(i+2)*4)])}field.add(m);return m};
+const men=make(400,manG,std(0xffffff,.05,.4,{envMapIntensity:.8}),3),sf=face(0x1a1678),rf=roof(0x3a34c4),city=make(1000,boxG,[sf,sf,rf,rf,sf,sf],3);
+const O=new T.Object3D();
+const hot=std(0xb4120c,.02,.42,{clearcoat:.35,emissive:0xff2015,emissiveIntensity:.08,envMapIntensity:.42}),me=new T.Group();sc.add(me);
+add(new T.SphereGeometry(.13,40,28),hot,me).position.y=.2;
+
+// body: a 20-point cage, smoothed by Catmull-Clark subdivision
+const subdivide=(V,F)=>{const n=V.length,av=l=>[0,1,2].map(i=>l.reduce((a,p)=>a+p[i],0)/l.length),fp=F.map(q=>av(q.map(i=>V[i]))),E=new Map(),vf=V.map(()=>[]),ve=V.map(()=>[]);
+ F.forEach((q,fi)=>q.forEach((a,i)=>{vf[a].push(fp[fi]);const b=q[(i+1)%4],k=a<b?a+'_'+b:b+'_'+a;if(!E.has(k)){E.set(k,{a,b,f:[],i:0});ve[a].push(k);ve[b].push(k)}E.get(k).f.push(fp[fi])}));
+ const out=V.map((p,i)=>{const m=vf[i].length,Q=av(vf[i]),M=av(ve[i].map(k=>{const e=E.get(k);return av([V[e.a],V[e.b]])}));return p.map((x,c)=>(Q[c]+2*M[c]+(m-3)*x)/m)});
+ fp.forEach(p=>out.push(p));E.forEach(e=>{e.i=out.length;out.push(av([V[e.a],V[e.b],...e.f]))});
+ const key=(a,b)=>E.get(a<b?a+'_'+b:b+'_'+a).i,G=[];F.forEach((q,fi)=>q.forEach((a,i)=>G.push([a,key(a,q[(i+1)%4]),n+fi,key(q[(i+3)%4],a)])));return[out,G]};
+{let V=[],F=[];const L=[[-.52,.2,.17],[-.3,.23,.18],[-.1,.31,.2],[.02,.22,.15],[.08,.06,.07]];
+ L.forEach(([y,a,b])=>V.push([-a,y,b],[a,y,b],[a,y,-b],[-a,y,-b]));
+ for(let l=0;l<L.length-1;l++)for(let i=0;i<4;i++){const j=(i+1)%4;F.push([l*4+i,l*4+j,l*4+4+j,l*4+4+i])}
+ F.push([3,2,1,0],[16,17,18,19]);for(let i=0;i<3;i++)[V,F]=subdivide(V,F);
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(V.flat(),3));g.setIndex(F.flatMap(q=>[q[0],q[1],q[2],q[0],q[2],q[3]]));g.computeVertexNormals();add(g,hot,me)}
+
+// arms: two bones each, solved by inverse kinematics
+const V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),UP=V3(0,1,0),B=.265;
+const boneG=new T.CapsuleGeometry(.052,B,8,20);boneG.translate(0,B/2,0);
+const arm=x=>({s:V3(x,-.1,0),u:add(boneG,hot,me),l:add(boneG,hot,me),h:add(new T.SphereGeometry(.068,24,18),hot,me)});
+const armR=arm(.215),armL=arm(-.215);
+const reach=(A,target,pole)=>{const d=target.clone().sub(A.s),len=Math.min(Math.max(d.length(),.05),B*1.985);d.normalize();const c=len/2/B,e=pole.clone().addScaledVector(d,-pole.dot(d)).normalize();
+ const elbow=A.s.clone().addScaledVector(d,B*c).addScaledVector(e,B*Math.sqrt(1-c*c)),hand=A.s.clone().addScaledVector(d,len);
+ A.u.position.copy(A.s);A.u.quaternion.setFromUnitVectors(UP,elbow.clone().sub(A.s).normalize());A.l.position.copy(elbow);A.l.quaternion.setFromUnitVectors(UP,hand.clone().sub(elbow).normalize());A.h.position.copy(hand)};
+
+// contract, signature and feather pen
+const sheet=new T.Group();sc.add(sheet);
+const pc=document.createElement('canvas');pc.width=480;pc.height=640;const pt=new T.CanvasTexture(pc);pt.encoding=T.sRGBEncoding;pt.anisotropy=8;
+const page=()=>{const c=pc.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,480,640);c.fillStyle='#1b1464';c.font='800 62px "Red Hat Display",sans-serif';c.fillText('Vertrag',44,100);c.fillStyle='#c9c6f5';[390,350,380,240].forEach((w,i)=>c.fillRect(44,150+i*42,w,14));c.fillStyle='#1b1464';c.fillRect(44,560,392,4);pt.needsUpdate=true};
+page();document.fonts?.load('800 40px "Red Hat Display"').then(()=>{page();dirty=1}).catch(()=>{});
+add(new T.BoxGeometry(1.02,1.36,.025),[0,1,2,3,4,5].map(i=>std(0xffffff,0,.6,i===4?{map:pt,emissive:0xffffff,emissiveMap:pt,emissiveIntensity:.35}:{})),sheet);
+class Sign extends T.Curve{constructor(){super();this.p=[[-.4,-.42],[-.2,-.2],[-.05,-.36],[.27,-.02],[.08,-.03],[.27,-.02],[.27,-.22]].map(a=>V3(a[0],a[1],.035));this.d=[0];for(let i=1;i<this.p.length;i++)this.d.push(this.d[i-1]+this.p[i].distanceTo(this.p[i-1]))}
+ getPoint(t,o=V3()){const x=t*this.d[this.d.length-1];let i=1;while(i<this.p.length-1&&this.d[i]<x)i++;return o.lerpVectors(this.p[i-1],this.p[i],cl((x-this.d[i-1])/(this.d[i]-this.d[i-1])))}}
+const sign=new Sign(),inkG=new T.TubeGeometry(sign,240,.027,8),ink=add(inkG,std(0xff2413,0,.4,{emissive:0xff1808,emissiveIntensity:.45}),sheet);
+// groomed feather: every barb is its own curved strand
+const quill=new T.Group();sc.add(quill);
+{const P=[],N=[],C=[],I=[],bend=y=>.16*y*y,cA=new T.Color(0xffffff),cB=new T.Color(0xff3a1c),n=300;
+ for(const sd of[-1,1])for(let i=0;i<n;i++){const u=i/n,y=.3+u*.86,cl1=Math.floor(i/17),gap=(rnd(cl1*3+sd*7)-.5)*.16,L=(.27*Math.pow(Math.sin(Math.PI*Math.min(1,u*.93+.07)),.6)*(sd<0?1:.72)+.012)*(.93+rnd(i+sd*50)*.12),lift=.4+u*.75+gap,b0=P.length/3;
+  for(let j=0;j<=4;j++){const v=j/4,a=lift+v*.45,x=bend(y)+sd*Math.cos(a)*L*v,yy=y+Math.sin(a)*L*v,z=.05*v*v*(1+gap*3)+(rnd(i*2+sd)-.5)*.006,w=.0085*(1-v*.75),c=cA.clone().lerp(cB,cl(u*1.3-.55)+v*.12);
+   for(const e of[-1,1]){P.push(x-sd*Math.sin(a)*w*e,yy+Math.cos(a)*w*e,z);N.push(-sd*.35*v,.1,.93);C.push(c.r,c.g,c.b)}
+   if(j){const q=b0+j*2;I.push(q-2,q-1,q,q-1,q+1,q)}}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);
+ add(g,std(0xffffff,0,.55,{side:2,vertexColors:true}),quill);
+ const sh=new T.CatmullRomCurve3([0,.1,.35,.7,1.12].map(y=>V3(bend(y),y,0)));add(new T.TubeGeometry(sh,40,.013,8),std(0xf4f0ff,0,.3),quill);add(new T.ConeGeometry(.016,.07,10).rotateX(Math.PI).translate(0,.03,0),std(0x1b1464,.8,.25),quill)}
+
+// light inside the sphere
+const core=add(new T.SphereGeometry(.5,32,24),new T.MeshBasicMaterial({color:new T.Color(1,.42,.28).multiplyScalar(5)}),logo);
+
+const FS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',quad=new T.PlaneGeometry(2,2);
+// sky: single Rayleigh scattering, sun height follows the scroll
+const sky=new T.Mesh(quad,new T.ShaderMaterial({depthTest:false,depthWrite:false,blending:T.NoBlending,uniforms:{c:{value:new T.Vector2(.5,.5)},asp:{value:1},sun:{value:0},amt:{value:0},wide:{value:4},hz:{value:.4}},vertexShader:FS,fragmentShader:`
+varying vec2 u;uniform vec2 c;uniform float asp,sun,amt,wide,hz;
+const vec3 beta=vec3(.041,.098,.24);
+float air(float e){e=max(e,0.);return 1./(sin(e)+.15*pow(e*57.3+3.885,-1.253));}
+void main(){vec2 d=(u-c)*vec2(asp,1.);float e=d.y*1.5+hz,h=smoothstep(-.16,.12,e)*smoothstep(1.,.84,u.y);
+ vec3 v=normalize(vec3(d.x*1.4,sin(max(e,0.)),1.)),s=normalize(vec3(.12,sin(sun),1.));float m=dot(v,s);
+ vec3 L=19.*.0597*(1.+m*m)*exp(-beta*air(sun)*.55)*(1.-exp(-beta*air(e)));
+ L+=vec3(1.,.42,.2)*pow(max(m,0.),260.)*.5*smoothstep(0.,.2,amt-.6);
+ gl_FragColor=vec4(max(mix(vec3(dot(L,vec3(.3,.5,.2))),L,1.3),0.)*vec3(1.,.6,.92)*h*amt*exp(-dot(d,d)*wide),0.);}`}));sky.frustumCulled=false;sky.renderOrder=-10;sc.add(sky);
+
+// light shaft: ray-marched through drifting haze
+const shaft=add(new T.PlaneGeometry(4.4,4.6),new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,uniforms:{t:{value:0},a:{value:0}},vertexShader:'varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`
+varying vec2 q;uniform float t,a;
+float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){float y=2.3-q.y,r=.16+y*.36,s=0.;if(abs(q.x)>r)discard;
+ for(int i=0;i<14;i++){float z=(float(i)+.5)/14.*2.-1.;vec3 p=vec3(q.x,q.y,z*r);float d=length(p.xz)/r;s+=smoothstep(1.,.15,d)*(.35+1.1*n(p*vec3(2.6,1.3,2.6)+vec3(t*.1,t*.22,0.)));}
+ s*=r/7./(.35+y*y*.32)*smoothstep(3.5,2.3,y)*smoothstep(0.,.25,y);gl_FragColor=vec4(vec3(.62,.74,1.)*s*a*.5,0.);}`}),sc);
+
+// floor: reflections and soft shadows are ray traced per pixel
+const floor=add(new T.CircleGeometry(3.2,96).rotateX(-Math.PI/2),new T.ShaderMaterial({uniforms:{cam:{value:V3()},box:{value:V3()},hd:{value:new T.Vector4()},pa:{value:V3()},pb:{value:V3()},pr:{value:0},rad:{value:1},glow:{value:0}},vertexShader:'varying vec3 q;void main(){q=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`
+varying vec3 q;uniform vec3 cam,box,pa,pb;uniform vec4 hd;uniform float pr,rad,glow;
+float tb(vec3 o,vec3 d,out vec3 n){n=vec3(0.);if(box.y<.01)return -1.;vec3 c=vec3(0.,box.y*.5,0.),m=1./d,k=abs(m)*vec3(box.x*.5,box.y*.5,box.z*.5),a=-m*(o-c)-k,b=-m*(o-c)+k;float N=max(max(a.x,a.y),a.z),F=min(min(b.x,b.y),b.z);if(N>F||F<0.)return -1.;n=-sign(d)*step(a.yzx,a.xyz)*step(a.zxy,a.xyz);return N;}
+float ts(vec3 o,vec3 d,vec4 s){vec3 c=o-s.xyz;float b=dot(c,d),k=b*b-dot(c,c)+s.w*s.w;return k<0.||s.w<.01?-1.:-b-sqrt(k);}
+float tc(vec3 o,vec3 d){if(pr<.01)return -1.;vec3 A=pb-pa,O=o-pa;float aa=dot(A,A),ad=dot(A,d),ao=dot(A,O),a=aa-ad*ad,b=aa*dot(d,O)-ao*ad,c=aa*dot(O,O)-ao*ao-pr*pr*aa,k=b*b-a*c;if(k>=0.){float t=(-b-sqrt(k))/a,y=ao+t*ad;if(y>0.&&y<aa)return t;return ts(o,d,vec4(y<=0.?pa:pb,pr));}return -1.;}
+float hit(vec3 o,vec3 d){vec3 n;return max(max(tb(o,d,n),ts(o,d,hd)),tc(o,d));}
+void main(){float l=length(q.xz);if(l>rad)discard;vec3 o=q+vec3(0.,.004,0.),v=normalize(q-cam),d=reflect(v,vec3(0.,1.,0.)),n;
+ vec3 L=normalize(vec3(-.45,1.,.35));float lit=0.,j=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)*6.283;
+ for(int i=0;i<8;i++){float a=j+float(i)*2.4,r=sqrt((float(i)+.5)/8.)*.2;lit+=hit(o,normalize(L+vec3(cos(a)*r,0.,sin(a)*r)))>0.?0.:1.;}lit/=8.;
+ vec3 col=vec3(.026,.016,.15)*(.25+lit*1.1);
+ float f=.22+.78*pow(1.-max(-v.y,0.),4.);vec3 R=vec3(.09,.06,.42)*(.4+d.y);
+ float b=tb(o,d,n),h=ts(o,d,hd),c=tc(o,d),t=1e4;if(b>0.){t=b;vec3 p=o+d*b;float w=abs(n.x)>.5?p.z/box.z:p.x/box.x;vec2 g=fract(vec2(w*3.+.5,p.y/box.y*6.));float win=step(.25,g.x)*step(g.x,.75)*step(.25,g.y)*step(g.y,.75)*step(abs(n.y),.5);R=mix(vec3(.8,.07,.03),vec3(2.6,1.2,.6),win*glow);}
+ if(h>0.&&h<t){t=h;R=vec3(1.,.09,.04)*(.45+.6*max(normalize(o+d*h-hd.xyz).y,0.));}
+ if(c>0.&&c<t){t=c;R=vec3(.85,.07,.03);}
+ if(t<1e3)R*=exp(-t*.45);
+ col+=R*f+vec3(1.,.16,.06)*glow*.05/(.12+l*l);
+ col+=vec3(.35,.5,1.6)*smoothstep(.05,0.,rad-l);gl_FragColor=vec4(col,1.);}`}),field);
+const hq=add(boxG,[face(0xd01a08),face(0xd01a08),roof(0xd01a08),roof(0xd01a08),face(0xd01a08),face(0xd01a08)],field);
+let fm=0,mx=0,my=0;poke=()=>{dirty=1};
+if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+
+// HDR frame, motion blur, glow, then ACES
+const gl=R.getContext(),half16=R.capabilities.isWebGL2&&(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
+const rt=n=>new T.WebGLRenderTarget(4,4,{type:half16?T.HalfFloatType:T.UnsignedByteType,samples:n,depthBuffer:!!n});
+const full=rt(4),b1=rt(0),b2=rt(0);let h1=rt(0),h2=rt(0);
+const ps=new T.Scene(),pcam=new T.OrthographicCamera(-1,1,1,-1,0,1),pm=new T.Mesh(quad);pm.frustumCulled=false;ps.add(pm);
+const pass=(u,f)=>new T.ShaderMaterial({uniforms:u,vertexShader:FS,fragmentShader:'varying vec2 u;'+f,depthTest:false,depthWrite:false,blending:T.NoBlending});
+const mBlend=pass({a:{value:null},b:{value:null},k:{value:0}},'uniform sampler2D a,b;uniform float k;void main(){gl_FragColor=mix(texture2D(a,u),texture2D(b,u),k);}');
+const mBlur=pass({a:{value:null},s:{value:new T.Vector2()},cutoff:{value:0}},'uniform sampler2D a;uniform vec2 s;uniform float cutoff;void main(){vec3 c=vec3(0.);float w=0.;for(int i=-7;i<=7;i++){float g=exp(-float(i*i)/22.);vec3 x=min(texture2D(a,u+s*float(i)).rgb,vec3(8.));c+=max(x-cutoff,0.)*g;w+=g;}gl_FragColor=vec4(c/w,1.);}');
+const mOut=pass({a:{value:null},g:{value:null}},'uniform sampler2D a,g;void main(){vec4 c=texture2D(a,u);gl_FragColor=vec4(c.rgb+texture2D(g,u).rgb*.55,1.);\n#include <tonemapping_fragment>\nfloat Y=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));gl_FragColor.rgb=max(mix(vec3(Y),gl_FragColor.rgb,1.02),0.)*1.17;\n#include <encodings_fragment>\ngl_FragColor.rgb+=vec3(27.,20.,100.)/255.*(1.-clamp(c.a,0.,1.));}');
+const put=(m,to)=>{pm.material=m;R.setRenderTarget(to);R.render(ps,pcam)};
+let ox=0,oy=0,room=1,slot={x:38,y:34,r:22},w=0,h=0,tall=false,lvl=0,fresh=1,lastP=0;
+const size=()=>{w=pin.clientWidth;h=pin.clientHeight;const d=Math.min(devicePixelRatio||1,[2,1.5,1.1,.8][lvl]);R.setPixelRatio(d);R.setSize(w,h,false);cam.aspect=w/h;tall=w<=760||w<=h;
+ const W=Math.round(w*d),H=Math.round(h*d);[full,h1,h2].forEach(x=>x.setSize(W,H));[b1,b2].forEach(x=>x.setSize(Math.max(1,W>>2),Math.max(1,H>>2)));fresh=1;
+ ox=tall?0:.225;room=h;oy=-.01;if(tall){const a=76,b=Math.max(a+120,S[0].offsetTop-14);room=b-a;oy=.5-(a+b)/2/h}{const b=$('header img').getBoundingClientRect(),n=$('header img');slot={x:n.offsetLeft+n.offsetWidth/2,y:n.offsetTop+n.offsetHeight/2,r:n.offsetWidth/2}}sky.material.uniforms.c.value.set(.5+ox,.5+oy);sky.material.uniforms.asp.value=w/h;sky.material.uniforms.wide.value=tall?7:5.5;sky.material.uniforms.hz.value=tall?Math.min(.36,room/h*.75):.42;dirty=1};
+const Q=(x,y)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,0)),q0=Q(.14,-.42),q1=Q(.24,-.92),q2=Q(.1,-.34),q3=Q(0,0),qs=new T.Quaternion(),qm=new T.Quaternion(),q00=new T.Quaternion();
+const fly=segs.map((_,i)=>new T.Quaternion().setFromAxisAngle(V3(Math.cos(i*2.1),Math.sin(i*2.1),-.7).normalize(),.42));
+const tip=V3(),tmp=V3(),grip=V3(),tR=V3(),tL=V3(),poleR=V3(.7,-.6,-.35),poleL=V3(-.7,-.6,-.2),warm=new T.Color(0xffd2b0),cold=new T.Color(0xffffff);
+draw=(p,t,dk=0)=>{
+ fm=calm||t===0?firm:fm+(firm-fm)*.1;
+ const ex=st(p,.05,.24),op=st(p,.13,.3),out=st(p,.2,.38),sift=cl((p-.42)/.09),pick=st(p,.48,.54),go=st(p,.58,.66),sg=cl((p-.675)/.105),cs=st(p,.81,.925),k=ex*(1-cs),o=op*(1-cs),bob=calm?0:Math.sin(t*.8)*.04*(1-dk);
+ const half=Math.tan(Math.PI*16/180),fit=tall?Math.max(2.7/(half*w/h),2.45*h/(half*room)):Math.max(3.1/half,2.8/(half*w/h*.5));
+ cam.position.set(0,0,fit*(1+(tall?.46:.32)*k*(1-go*.3)));
+ // fly to the logo's place in the header: the view moves, so the logo stays undistorted
+ {const x0=w*(.5+ox),y0=h*(.5-oy),R0=2.37/(half*cam.position.z)*h/2,a=dk,x=mix(x0,slot.x,a),y=mix(y0,slot.y,a)+Math.sin(Math.PI*a)*h*.05;cam.zoom=Math.pow(slot.r/R0,a);cam.setViewOffset(w,h,w/2-x,h/2-y,w,h)}
+ logo.visible=dk<1;
+ const far=out*(1-go)*(1-cs);logo.position.set(0,bob,-2.6*far);
+ logo.quaternion.copy(q0).slerp(q1,ex).slerp(q2,go).slerp(q3,cs);
+ logo.quaternion.premultiply(qs.setFromAxisAngle(UP,Math.PI*2*st(p,.83,.985)+(calm?0:Math.sin(t*.5)*.07*(1-k))+mx*.35*(1-dk)+Math.PI*2*dk)).premultiply(qs.setFromAxisAngle(tmp.set(1,0,0),my*.2*(1-dk)));
+ const ring=k*(1-go);
+ rim.position.z=-1.5*k;rim.rotation.z=k*1.2;back.position.z=-.22-2.1*k;
+ segs.forEach((m,i)=>{const r=.95*ring+.7*far+.28*k*go;m.position.set(Math.cos(m.dir)*r,Math.sin(m.dir)*r,-.02+ring*(i%2?.55:-.35));m.quaternion.copy(q00).slerp(fly[i],ring)});
+ const sp=2.15-.35*go;top.position.y=sp*o;bot.position.y=-sp*o;top.rotation.x=-.45*o;bot.rotation.x=.45*o;top.position.z=bot.position.z=(-.5-.75*go)*o;
+ const seen1=1-st(p,.2,.27);
+ const up=out*(1-go);field.visible=up>.002;field.position.set(0,-.75*out-.8*go,1.1);field.rotation.set(.62,calm?0:t*.05+p*2.2,0);field.updateMatrixWorld();
+ const lay=(m,wgt,sx,sy)=>{m.visible=wgt>.01&&up>.002;if(!m.visible)return;const keep=1.02-sift*1.04;
+  for(let i=0;i<m.it.length;i++){const q=m.it[i],a=st(p,.19+q.q*.09,.29+q.q*.09),g=i?cl((keep-q.k)*9):1-pick,v=a*g*wgt*(1-go)+1e-4;
+   O.position.set(q.x*a,0,q.z*a);O.rotation.y=m===men?-field.rotation.y:0;O.scale.set(sx*v,(m===men?sy:sy*(.35+q.h*1.5+(1-q.q)*.9))*v,sx*v);O.updateMatrix();m.setMatrixAt(i,O.matrix)}m.instanceMatrix.needsUpdate=true};
+ lay(men,fm,.5,.62);lay(city,1-fm,.115,.42);
+ const hb=pick*(1-go)*(1-fm);hq.visible=hb>.002;hq.scale.set(.55*hb+1e-4,1.7*hb+1e-4,.55*hb+1e-4);
+ const ms=(pick*(1-go)*fm*1.9+go*2.5)*(1-st(p,.85,.9));me.visible=ms>.002;me.scale.setScalar(ms+1e-4);
+ me.position.set(0,mix(-.75+.46*ms,.25,go)+(calm?0:Math.sin(t*1.2)*.025*go),mix(1.1,.7,go));me.rotation.y=go*Math.PI*2;me.updateMatrixWorld();
+ // contract
+ const sv=st(p,.62,.675)*(1-st(p,.8,.84));sheet.visible=sv>.002;sheet.position.set(.98,-.42-.6*(1-sv),1.55);sheet.rotation.set(-.12,-.22,.04+(1-sv)*.5);sheet.scale.setScalar(sv+1e-4);sheet.updateMatrixWorld();
+ inkG.setDrawRange(0,Math.floor(sg*240)*48);sign.getPoint(sg,tip);const lift=sg<=0?.12:sg>=1?st(p,.78,.81)*.3:0;tip.z+=lift;sheet.localToWorld(tip);
+ quill.visible=sheet.visible;quill.position.copy(tip);quill.scale.setScalar(sv*1.2+1e-4);quill.rotation.set(.3,.1,.16+Math.sin(sg*24)*.07);quill.updateMatrixWorld();
+ // hands
+ const wr=st(p,.62,.675)*(1-st(p,.84,.88)),wv=pick*(1-go);
+ tR.set(.29,-.58,.05).lerp(tmp.set(.44+Math.sin(t*5)*.07,.27,.1),wv);tL.set(-.29,-.58,.05);
+ if(me.visible&&wr>0){quill.localToWorld(grip.set(.01,.2,0));me.worldToLocal(grip);tR.lerp(grip,wr);sheet.localToWorld(grip.set(-.5,-.45,.03));me.worldToLocal(grip);tL.lerp(grip,wr)}
+ reach(armR,tR,poleR);reach(armL,tL,poleL);
+ // signature turns into the arrow
+ logo.updateMatrixWorld();
+ if(p<.6){arrow.position.set(1.85*k,1.8*k,.8+2.1*k);arrow.rotation.y=k*.5;arrow.scale.setScalar(Math.max(.001,(1-.45*k)*seen1))}
+ else{const ap=st(p,.79,.82);sheet.localToWorld(tmp.set(-.05,-.2,.1));logo.worldToLocal(tmp);arrow.position.copy(tmp).lerp(grip.set(0,0,.8),cs);arrow.rotation.y=0;arrow.scale.setScalar(Math.max(.001,ap*mix(.25,1,cs)))}
+ // light
+ const gl1=o*(1-out*.75);core.visible=gl1>.01;core.scale.setScalar(Math.max(.001,op*(1-st(p,.24,.33))));seam.emissiveIntensity=o*1.3;
+ const night=st(p,.24,.36);sf.emissiveIntensity=night*.75;hq.material[0].emissiveIntensity=hq.material[1].emissiveIntensity=hq.material[4].emissiveIntensity=hq.material[5].emissiveIntensity=pick*2.6;
+ const day=st(p,.6,.97);sky.material.uniforms.sun.value=mix(.4,.06,st(p,.6,.95));sky.material.uniforms.amt.value=(mix(.1,.13,ex)+day*(tall?.17:.24))*(1-dk*.75);key.color.copy(cold).lerp(warm,day*.7);
+ const U=shaft.material.uniforms;U.a.value=out*(.35+.65*pick)*(1-.65*go)*(1-cs);U.t.value=t;shaft.visible=U.a.value>.01;shaft.position.set(0,.15,.9);
+ // floor
+ const G=floor.material.uniforms;G.rad.value=3.2*st(p,.19,.3)*mix(1,.56,pick)*(1-go);floor.visible=field.visible&&G.rad.value>.02;
+ if(floor.visible){field.worldToLocal(G.cam.value.copy(cam.position));G.box.value.copy(hq.scale);if(hb<.01)G.box.value.y=0;G.glow.value=pick;
+  const on=me.visible&&go<.98?ms:0;field.worldToLocal(me.localToWorld(tmp.set(0,.2,0)));G.hd.value.set(tmp.x,tmp.y,tmp.z,.13*on);field.worldToLocal(me.localToWorld(G.pa.value.set(0,-.29,0)));field.worldToLocal(me.localToWorld(G.pb.value.set(0,-.14,0)));G.pr.value=.18*on}
+ // frame
+ const sp1=Math.abs(p-lastP);lastP=p;R.setRenderTarget(full);R.clear();R.render(sc,cam);
+ mBlend.uniforms.a.value=full.texture;mBlend.uniforms.b.value=h1.texture;mBlend.uniforms.k.value=fresh||calm?0:Math.min(.74,Math.max(0,sp1-.0004)*170);put(mBlend,h2);[h1,h2]=[h2,h1];fresh=0;
+ const X=mBlur.uniforms;X.a.value=h1.texture;X.s.value.set(1/b1.width,0);X.cutoff.value=1.05;put(mBlur,b1);X.a.value=b1.texture;X.s.value.set(0,1/b1.height);X.cutoff.value=0;put(mBlur,b2);
+ mOut.uniforms.a.value=h1.texture;mOut.uniforms.g.value=b2.texture;put(mOut,null)};
+var dirty=1;size();new ResizeObserver(size).observe(pin);
+let cur=prog(),seen=true;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(!seen){cur=prog();bar(cur)}});io.observe(pin);
+self.introStill=(p,from,dk=0)=>{seen=false;text(p);bar(dk>0?.905+dk*.085:0);fresh=1;if(from!=null){draw(from,0);draw(mix(from,p,.5),0)}draw(p,0,dk)};
+let lt=0,ac=0,nf=0;
+const loop=ms=>{requestAnimationFrame(loop);if(!seen||document.hidden)return;const dt=ms-lt;lt=ms;if(dt<200){ac+=dt;if(++nf===45){if(ac/nf>25&&lvl<3){lvl++;size()}ac=nf=0}}const g=prog(),d=g-cur;if(calm&&!dirty&&!d)return;cur=calm||Math.abs(d)<1e-4?g:cur+d*.12;dirty=0;const q=story(cur);text(q);bar(cur);pin.style.setProperty('--lift',tall?dockAt(cur):0);draw(q,ms/1000,dockAt(cur))};
+requestAnimationFrame(loop);
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+}catch(e){console.error(e);cv.style.display='none';$('#fb').style.display='block';root.classList.add('docked');root.style.setProperty('--dock',1);addEventListener('scroll',()=>text(story(prog())),{passive:true})}
+}
+</script></body></html>
